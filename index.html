@@ -5,8 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090810">
-  <meta name="description" content="UltimateTrainer creates innovative gaming tools, software and utilities. Explore our applications, downloads and latest updates.">
-  <title>UltimateTrainer | Gaming Tools & Software</title>
+  <link rel="icon" type="image/png" href="assets/ultimate_trainer_icon.png">
+  <link rel="apple-touch-icon" href="assets/ultimate_trainer_icon.png">
+  <meta name="description" content="UltimateTrainer is a Rocket League training platform built to help players improve mechanics, consistency and in-game decision-making.">
+  <title>UltimateTrainer | Rocket League Improvement</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,17 +44,6 @@
       color: var(--text);
       overflow-x: hidden;
       line-height: 1.6;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      background: url("https://raw.githubusercontent.com/ZacharyChapman1996/Ultimate-Trainer-Main/main/assets/ultimate_trainer_icon.png") center 48% / min(68vw, 760px) auto no-repeat;
-      opacity: .22;
-      mix-blend-mode: screen;
     }
 
     a {
@@ -109,7 +100,7 @@
       white-space: nowrap;
     }
 
-    .logo-mark { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; mix-blend-mode: screen; filter: drop-shadow(0 0 7px #8d39ff70); }
+    .logo-mark { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 0 7px #8d39ff70); }
 
     .logo span {
       color: var(--violet);
@@ -546,7 +537,7 @@
 
 <header>
   <div class="container navbar">
-    <a href="#" class="logo"><img class="logo-mark" src="https://raw.githubusercontent.com/ZacharyChapman1996/Ultimate-Trainer-Main/main/assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">ULTIMATE<span>TRAINER</span></a>
+    <a href="#" class="logo"><img class="logo-mark" src="assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">ULTIMATE<span>TRAINER</span></a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
       ☰
@@ -554,14 +545,14 @@
 
     <nav class="nav-links" id="navLinks">
       <a href="#">Home</a>
-      <a href="#apps">Applications</a>
+      <a href="#apps">UltimateTrainer</a>
       <a href="premium.html">Premium</a>
       <a href="#downloads">Downloads</a>
       <a href="#updates">Updates</a>
       <a href="#documentation">Documentation</a>
       <a href="#news">News</a>
       <a href="contact.html">Contact</a>
-      <a href="#downloads" class="nav-button">Explore Apps</a>
+      <a href="#downloads" class="nav-button">Get UltimateTrainer</a>
     </nav>
   </div>
 </header>
@@ -573,7 +564,7 @@
 
     <div class="container">
       <div class="hero-content">
-        <div class="eyebrow">Independent software development</div>
+        <div class="eyebrow">ROCKET LEAGUE IMPROVEMENT</div>
 
         <h1>
           Built for the<br>
@@ -581,13 +572,11 @@
         </h1>
 
         <p class="hero-description">
-          Welcome to UltimateTrainer. Explore innovative gaming tools,
-          powerful software and utilities designed to enhance your experience.
-          Built with performance, functionality and the community in mind.
+          UltimateTrainer is a dedicated Rocket League training platform built to help players sharpen mechanics, improve consistency and get more from every training session.
         </p>
 
         <div class="hero-actions">
-          <a href="#apps" class="button-primary">Explore Applications ↗</a>
+          <a href="#apps" class="button-primary">Explore UltimateTrainer ↗</a>
           <a href="#about" class="button-secondary">Discover UltimateTrainer</a>
         </div>
       </div>
@@ -598,12 +587,9 @@
     <div class="container">
       <div class="section-heading">
         <div class="section-label">Who we are</div>
-        <h2>Technology without limits.</h2>
+        <h2>Built around better Rocket League training.</h2>
         <p class="section-description">
-          UltimateTrainer is an independent software brand focused on
-          developing useful applications, gaming utilities and tools.
-          Our goal is to create software that is accessible, practical
-          and enjoyable to use.
+          UltimateTrainer is focused on one goal: helping Rocket League players improve through purpose-built training tools, practical feedback and a platform that continues to evolve.
         </p>
       </div>
     </div>
@@ -613,54 +599,21 @@
     <div class="container">
       <div class="section-heading">
         <div class="section-label">Our software</div>
-        <h2>Explore our applications.</h2>
+        <h2>Explore UltimateTrainer.</h2>
         <p class="section-description">
-          Discover the tools and applications developed under the
-          UltimateTrainer brand.
+          One training platform. Built for players who want to improve.
         </p>
       </div>
 
-      <div class="app-grid">
-
+      <div class="app-grid" style="grid-template-columns:minmax(280px,620px);">
         <article class="app-card" style="border-color:#9850ff80;background:linear-gradient(145deg,#211638,#100f18);">
-          <div class="app-icon">★</div>
-          <h3>UltimateTrainer Premium</h3>
-          <p>Learn about the planned optional Premium subscription, upcoming access details and pricing announcements.</p>
-          <a href="premium.html" class="card-link">Explore Premium ↗</a>
-        </article>
-
-        <article class="app-card">
-          <div class="app-icon">UT</div>
+          <div class="app-icon" style="padding:5px;background:transparent;box-shadow:none;"><img src="assets/ultimate_trainer_icon.png" alt="UltimateTrainer icon" style="width:48px;height:48px;object-fit:contain;"></div>
           <h3>UltimateTrainer</h3>
-          <p>
-            An independent gaming plugin project with tools designed
-            to expand and customize your training experience.
-          </p>
-          <a href="#downloads" class="card-link">Explore project ↗</a>
+          <p>A Rocket League training platform featuring custom exercises, warmups, in-game tools and focused practice experiences.</p>
+          <a href="#downloads" class="card-link">Explore UltimateTrainer ↗</a>
         </article>
-
-        <article class="app-card">
-          <div class="app-icon">+</div>
-          <h3>More applications</h3>
-          <p>
-            New applications and utilities are in development.
-            Check back for upcoming releases.
-          </p>
-          <a href="#news" class="card-link">Stay updated ↗</a>
-        </article>
-
-        <article class="app-card">
-          <div class="app-icon">+</div>
-          <h3>Coming soon</h3>
-          <p>
-            We're always exploring new ideas and developing
-            additional software projects.
-          </p>
-          <a href="#news" class="card-link">Latest announcements ↗</a>
-        </article>
-
       </div>
-    </div>
+   </div>
   </section>
 
   <section class="downloads" id="downloads">
@@ -669,16 +622,16 @@
         <div class="section-label">Get started</div>
         <h2>Downloads.</h2>
         <p class="section-description">
-          Find official application downloads and future software releases here.
+          Get the UltimateTrainer desktop application and stay up to date with new releases.
         </p>
       </div>
 
       <div class="download-panel">
         <div>
           <h3>UltimateTrainer Downloads</h3>
-          <p>Official downloads and release information will appear here.</p>
+          <p>Get the official UltimateTrainer desktop application and follow release announcements.</p>
         </div>
-        <a href="contact.html" class="button-primary">Coming Soon</a>
+        <a href="#updates" class="button-primary">Release information</a>
       </div>
     </div>
   </section>
@@ -721,8 +674,7 @@
         <div class="section-label">Knowledge base</div>
         <h2>Documentation & tutorials.</h2>
         <p class="section-description">
-          Installation instructions, setup guides, troubleshooting
-          and detailed information about our applications.
+          Installation instructions, setup guides, troubleshooting and training platform information.
         </p>
       </div>
 
@@ -770,8 +722,7 @@
         <div class="section-label">Need assistance?</div>
         <h2>We're here to help.</h2>
         <p>
-          Have a question, found a problem or need assistance
-          with one of our applications? Get in touch.
+          Have a question, found a problem or need assistance with UltimateTrainer? Get in touch.
         </p>
         <a href="contact.html" class="button-primary">Contact UltimateTrainer ↗</a>
       </div>
@@ -785,10 +736,9 @@
 
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#" class="logo"><img class="logo-mark" src="https://raw.githubusercontent.com/ZacharyChapman1996/Ultimate-Trainer-Main/main/assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">ULTIMATE<span>TRAINER</span></a>
+        <a href="#" class="logo"><img class="logo-mark" src="assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">ULTIMATE<span>TRAINER</span></a>
         <p>
-          Independent software development.
-          Built for gamers, creators and technology enthusiasts.
+          Rocket League improvement through focused training and purpose-built tools.
         </p>
       </div>
 

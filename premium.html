@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090810">
+  <link rel="icon" type="image/png" href="assets/ultimate_trainer_icon.png">
+  <link rel="apple-touch-icon" href="assets/ultimate_trainer_icon.png">
   <meta name="description" content="Learn about UltimateTrainer Premium, planned subscription options, pricing announcements and access information.">
   <title>UltimateTrainer Premium | Plans & Information</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +19,7 @@
     .container{width:min(1080px,90%);margin:auto}
     header{position:sticky;top:0;z-index:10;background:rgba(9,8,16,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
     nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .logo{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--violet)}.logo-mark{width:44px;height:44px;object-fit:contain;flex:0 0 auto;mix-blend-mode:screen;filter:drop-shadow(0 0 7px #8d39ff70)}
+    .logo{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--violet)}.logo-mark{width:44px;height:44px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 7px #8d39ff70)}
     .back{color:#c49aff;font-size:13px;font-weight:700}
     .hero{position:relative;overflow:hidden;padding:100px 0 85px;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 75% 15%,#702bc833,transparent 45%)}
     .eyebrow,.label{color:#c69bff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
@@ -29,13 +31,13 @@
     .section-head{margin-bottom:30px}.label{margin-bottom:10px}h2{font-size:clamp(28px,4vw,39px);letter-spacing:-1.5px;margin-bottom:12px}
     .muted{color:var(--muted);font-size:14px;max-width:720px}
     .notice{padding:22px 24px;border:1px solid #9b62e866;background:linear-gradient(120deg,#301a4e80,#151120);border-radius:13px;margin-top:30px}
-    .notice strong{display:block;margin-bottom:5px;color:#e2ccff}.notice p{color:#c0b5d0;font-size:13px}
+    .notice strong{display:block;margin-bottom:5px;color:#e2ccff}.notice p{color:#c0b5d0;font-size:13px}.plan-dialog{width:min(440px,calc(100% - 32px));margin:auto;padding:28px;border:1px solid #8b56c8;border-radius:16px;background:#171323;color:var(--text);box-shadow:0 24px 80px #000b}.plan-dialog::backdrop{background:#05040bd9;backdrop-filter:blur(5px)}.plan-dialog h2{font-size:25px;margin-bottom:10px}.plan-dialog p{color:var(--muted);font-size:14px}.plan-dialog button{margin-top:22px;border:0;border-radius:8px;padding:10px 18px;background:linear-gradient(110deg,#792aff,#ae65ff);color:white;font-weight:800;cursor:pointer}.feature-note{color:#a99bbd;font-size:11px;margin-top:15px}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .card{padding:25px;background:linear-gradient(145deg,#171426,#100f18);border:1px solid var(--border);border-radius:14px}
     .card h3{font-size:17px;margin:10px 0}.card p{font-size:13px;color:var(--muted)}
     .icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#963cff25;color:#d6b5ff;font-weight:900;font-size:18px}
-    .pricing{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
-    .plan{padding:20px 15px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+    .pricing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+    .plan{padding:22px 17px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center}.plan:hover,.plan:focus-visible{transform:translateY(-4px);border-color:#a66aff;box-shadow:0 12px 35px #0006;outline:none}.plan .price{font-size:27px;margin:5px 0}.plan p{font-size:12px;min-height:40px}.plan .status{margin-top:14px}
     .plan h3{font-size:15px;margin-bottom:8px}.price{font-size:18px;font-weight:900;color:#d6b5ff}.plan p{font-size:11px;color:var(--muted);margin-top:7px}
     .status{display:inline-block;margin-top:10px;padding:5px 8px;border-radius:5px;background:#963cff20;color:#d0aaff;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
     .details{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
@@ -47,43 +49,47 @@
     .button{display:inline-block;padding:11px 18px;border-radius:8px;background:linear-gradient(110deg,#792aff,#ae65ff);font-size:13px;font-weight:800}
     footer{border-top:1px solid var(--border);padding:28px 0;color:#777184;font-size:11px}
     footer a{color:#bd91ff}
-    @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:580px){.hero{padding:70px 0}.grid,.details{grid-template-columns:1fr}.pricing{grid-template-columns:1fr 1fr}h1{letter-spacing:-2px}section{padding:55px 0}}
+    @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.hero{padding:70px 0}.grid,.details{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}h1{letter-spacing:-2px}section{padding:55px 0}}
   </style>
 </head>
 <body>
-<header><div class="container"><nav><a class="logo" href="index.html"><img class="logo-mark" src="https://raw.githubusercontent.com/ZacharyChapman1996/Ultimate-Trainer-Main/main/assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">ULTIMATE<span>TRAINER</span></a><a class="back" href="index.html">← Back to website</a></nav></div></header>
+<header><div class="container"><nav><a class="logo" href="index.html"><img class="logo-mark" src="assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">ULTIMATE<span>TRAINER</span></a><a class="back" href="index.html">← Back to website</a></nav></div></header>
 <main>
   <section class="hero">
     <div class="container">
       <div class="eyebrow">An optional upgrade · In development</div>
       <h1>Take your training<br><span>further.</span></h1>
       <p class="lead">UltimateTrainer Premium is the planned optional subscription for players who want access to additional capabilities as the platform develops. The goal is to build on the core UltimateTrainer experience while keeping the standard experience available.</p>
-      <div class="notice"><strong>Premium is not available to purchase yet.</strong><p>This page is informational only. There is no checkout, payment form, subscription signup or purchase link on this website. Availability, included features and final prices will be announced before subscriptions open.</p></div>
+      <div class="notice"><strong>Premium purchases are made inside the UltimateTrainer app.</strong><p>This website is an information page only. It does not accept payments or create subscriptions. Open the desktop app to purchase Premium when the plans are available.</p></div>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <div class="section-head"><div class="label">What is Premium?</div><h2>More options. One training platform.</h2><p class="muted">Premium is being planned as an optional paid tier for UltimateTrainer. The exact feature list is still being finalized, so we are not advertising features that have not been confirmed or released.</p></div>
+      <div class="section-head"><div class="label">What is Premium?</div><h2>More control. More ways to improve.</h2><p class="muted">Premium is an optional upgrade designed to expand the UltimateTrainer experience with deeper training tools, customization and ways to review your practice. The feature set will continue to evolve as development progresses.</p></div>
       <div class="grid">
-        <article class="card"><div class="icon">+</div><h3>Optional upgrade</h3><p>Premium is intended to add optional capabilities without making a paid subscription a requirement to use the standard UltimateTrainer experience.</p></article>
-        <article class="card"><div class="icon">⚙</div><h3>Designed for the app</h3><p>Premium access is being designed around the UltimateTrainer desktop application, with subscription status checked by the service rather than trusted solely from a local setting.</p></article>
-        <article class="card"><div class="icon">↻</div><h3>Two plan options</h3><p>Choose between the planned weekly subscription or the lower-cost monthly option. Both are designed to renew automatically until cancelled.</p></article>
+        <article class="card"><div class="icon">▣</div><h3>In-game overlay controls</h3><p>Adjust the training overlay to suit your setup, with more control over its layout, visibility and on-screen presentation.</p></article>
+        <article class="card"><div class="icon">◎</div><h3>Expanded training library</h3><p>Access a broad selection of 55+ training scenarios across Exercises and Warmups, giving you more ways to build mechanics and consistency.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Rotation & boost pathing</h3><p>Work on smarter movement, rotation choices and boost routes to build more efficient habits around the pitch.</p></article>
+        <article class="card"><div class="icon">◉</div><h3>Shot recording & review</h3><p>Record training shots and revisit attempts to study execution, track progress and focus your next practice session.</p></article>
       </div>
+      <p class="feature-note">Premium capabilities are planned and may change during development. Additional features will be introduced as they are completed and confirmed.</p>
     </div>
   </section>
 
   <section style="background:linear-gradient(180deg,#100e19,#0c0b13);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
     <div class="container">
-      <div class="section-head"><div class="label">Premium subscription</div><h2>Simple weekly or monthly billing.</h2><p class="muted">Premium will have two subscription options: $1.99 weekly or $4.99 monthly. Both plans automatically renew until cancelled. The monthly plan saves 37% compared with four weekly payments. These details are shown for information only; purchases are not available through this website.</p></div>
+      <div class="section-head"><div class="label">Premium subscription</div><h2>Flexible plans. More value.</h2><p class="muted">Choose a recurring weekly or monthly subscription, or take advantage of the limited launch offers. Weekly and monthly subscriptions renew automatically until cancelled. Launch offers are purchased in the app only; this website does not process payments.</p></div>
       <div class="pricing">
-        <article class="plan"><h3>Weekly</h3><div class="price">$1.99</div><p>Every 7 days · Automatically renews</p><span class="status">Planned</span></article>
-        <article class="plan" style="border-color:#9850ff;background:linear-gradient(145deg,#211638,#11101b);"><h3>Monthly</h3><div class="price">$4.99</div><p>Every month · Save 37% vs. four weekly payments</p><span class="status">Planned</span></article>
+        <article class="plan" tabindex="0" role="button" data-plan="Weekly Premium"><h3>Weekly</h3><div class="price">$1.99</div><p>Every 7 days · Automatically renews</p><span class="status">In-app purchase</span><small class="feature-note">Chance to earn a free extra week</small></article>
+        <article class="plan" style="border-color:#9850ff;background:linear-gradient(145deg,#211638,#11101b);" tabindex="0" role="button" data-plan="Monthly Premium"><h3>Monthly</h3><div class="price">$4.99</div><p>Every month · Save 37% vs. four weekly payments</p><span class="status">In-app purchase</span></article>
+        <article class="plan" tabindex="0" role="button" data-plan="Two-month launch offer"><h3>2-Month Offer</h3><div class="price">$7.49</div><p>First 2 months · Then $4.99/month recurring</p><span class="status">Limited to 20 offers</span></article>
+        <article class="plan" tabindex="0" role="button" data-plan="Yearly Premium pass"><h3>Yearly Pass</h3><div class="price">$39.99</div><p>12 months of access · One-time payment</p><span class="status">Limited to 20 passes · No auto-renew</span></article>
       </div>
       <div class="details">
         <article class="detail"><h3>Automatic renewal and cancellation</h3><p>Both the $1.99 weekly and $4.99 monthly subscriptions automatically renew at the end of each billing period. You can cancel at any time to stop future renewals. Your Premium access remains active until the end of the period you have already paid for.</p></article>
-        <article class="detail"><h3>Subscription time</h3><p>Under the planned model, subscription time continues to run during the full paid period, whether or not the UltimateTrainer application is open.</p></article>
+        <article class="detail"><h3>Subscription time</h3><p>Subscription time continues to run during the full paid period, whether or not the UltimateTrainer application is open. Yearly passes provide 12 months of access and do not automatically renew.</p></article>
       </div>
     </div>
   </section>
@@ -91,8 +97,9 @@
   <section>
     <div class="container">
       <div class="section-head"><div class="label">Common questions</div><h2>Premium FAQ.</h2></div>
-      <div class="faq"><h3>Can I buy Premium on this website?</h3><p>No. This website does not accept payments or create subscriptions. It only provides information. Purchase and activation details, if and when Premium launches, will be announced separately.</p></div>
-      <div class="faq"><h3>What are the subscription prices?</h3><p>The planned prices are $1.99 every 7 days or $4.99 per month. The monthly option saves 37% compared with paying for four weekly periods.</p></div>
+      <div class="faq"><h3>Where do I purchase Premium?</h3><p>Premium must be purchased inside the UltimateTrainer desktop application. This website does not accept payments, create subscriptions or collect payment details. Clicking a plan card here only displays this reminder.</p></div>
+      <div class="faq"><h3>How are payments processed?</h3><p>When in-app purchases are enabled, payment checkout is handled securely by Stripe. Payment details are submitted to Stripe during checkout; UltimateTrainer uses the information needed to manage the purchase and Premium access.</p></div>
+      <div class="faq"><h3>What are the subscription prices?</h3><p>The planned subscriptions are $1.99 every 7 days or $4.99 per month. A two-month launch offer is planned at $7.49 upfront, then $4.99/month recurring, and a limited $39.99 one-time yearly pass is planned for 12 months of access.</p></div>
       <div class="faq"><h3>What features are included?</h3><p>The Premium feature lineup has not been finalized. Confirmed features and any limitations will be listed here before launch.</p></div>
       <div class="faq"><h3>Will UltimateTrainer still have a standard version?</h3><p>Yes. Premium is planned as an optional upgrade, not a replacement for the standard UltimateTrainer experience.</p></div>
       <div class="faq"><h3>How does cancellation work?</h3><p>Canceling stops the next automatic renewal. You keep Premium access through the end of the billing period you already paid for.</p></div>
@@ -101,7 +108,28 @@
     </div>
   </section>
 </main>
+<dialog class="plan-dialog" id="purchaseDialog" aria-labelledby="purchaseDialogTitle">
+  <h2 id="purchaseDialogTitle">Purchase in the app</h2>
+  <p id="purchaseDialogText">Premium plans must be purchased inside the UltimateTrainer desktop application. This website does not take payments or create subscriptions.</p>
+  <button type="button" id="closePurchaseDialog">Got it</button>
+</dialog>
 <footer><div class="container">© <span id="year"></span> UltimateTrainer. All rights reserved. &nbsp; · &nbsp; <a href="privacy.html">Privacy Notice</a> &nbsp; · &nbsp; <a href="contact.html">Contact</a> &nbsp; · &nbsp; <a href="index.html">Home</a><br><br>UltimateTrainer is an independent third-party project and is not affiliated with, endorsed by or sponsored by Psyonix LLC or Epic Games, Inc. Rocket League and related trademarks belong to their respective owners.</div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+  document.getElementById("year").textContent=new Date().getFullYear();
+  const purchaseDialog=document.getElementById("purchaseDialog");
+  const purchaseDialogText=document.getElementById("purchaseDialogText");
+  function showPurchaseNotice(plan){
+    purchaseDialogText.textContent=(plan ? plan+" is " : "Premium is ")+"purchased inside the UltimateTrainer desktop application. This website does not accept payments or create subscriptions.";
+    purchaseDialog.showModal();
+  }
+  document.querySelectorAll(".plan[data-plan]").forEach(card=>{
+    card.addEventListener("click",()=>showPurchaseNotice(card.dataset.plan));
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();showPurchaseNotice(card.dataset.plan);}
+    });
+  });
+  document.getElementById("closePurchaseDialog").addEventListener("click",()=>purchaseDialog.close());
+  purchaseDialog.addEventListener("click",event=>{if(event.target===purchaseDialog)purchaseDialog.close();});
+</script>
 </body>
 </html>

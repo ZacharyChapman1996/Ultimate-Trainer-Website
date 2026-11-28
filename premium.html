@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090810">
   <link rel="icon" type="image/png" href="assets/ultimate_trainer_icon.png">
   <link rel="apple-touch-icon" href="assets/ultimate_trainer_icon.png">
-  <meta name="description" content="Learn about UltimateTrainer Premium, planned subscription options, pricing announcements and access information.">
+  <meta name="description" content="Explore UltimateTrainer Premium features, subscription options, pricing and in-app purchase information.">
   <title>UltimateTrainer Premium | Plans & Information</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,8 @@
     body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
     a{color:inherit;text-decoration:none}
     .container{width:min(1080px,90%);margin:auto}
+    body::before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;background:url("assets/ultimate_trainer_icon.png") no-repeat 82% 48% / min(68vw,720px) auto;opacity:.085;filter:brightness(1.35) saturate(1.25)}
+    body>header,body>main,body>footer{position:relative;z-index:1}
     header{position:sticky;top:0;z-index:10;background:rgba(9,8,16,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
     nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .logo{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--violet)}.logo-mark{width:44px;height:44px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 7px #8d39ff70)}
@@ -58,29 +60,29 @@
 <main>
   <section class="hero">
     <div class="container">
-      <div class="eyebrow">An optional upgrade · In development</div>
+      <div class="eyebrow">An optional upgrade</div>
       <h1>Take your training<br><span>further.</span></h1>
-      <p class="lead">UltimateTrainer Premium is the planned optional subscription for players who want access to additional capabilities as the platform develops. The goal is to build on the core UltimateTrainer experience while keeping the standard experience available.</p>
-      <div class="notice"><strong>Premium purchases are made inside the UltimateTrainer app.</strong><p>This website is an information page only. It does not accept payments or create subscriptions. Open the desktop app to purchase Premium when the plans are available.</p></div>
+      <p class="lead">UltimateTrainer Premium is an optional subscription for players who want more ways to customise their training and build their skills. It adds to the core UltimateTrainer experience, while the standard version remains available.</p>
+      <div class="notice"><strong>Premium purchases are made inside the UltimateTrainer app.</strong><p>This website is an information page only. It does not accept payments or create subscriptions. Premium purchases are handled inside the UltimateTrainer desktop app; available plans and purchase options are shown there.</p></div>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <div class="section-head"><div class="label">What is Premium?</div><h2>More control. More ways to improve.</h2><p class="muted">Premium is an optional upgrade designed to expand the UltimateTrainer experience with deeper training tools, customization and ways to review your practice. The feature set will continue to evolve as development progresses.</p></div>
+      <div class="section-head"><div class="label">What is Premium?</div><h2>More control. More ways to improve.</h2><p class="muted">Premium expands the UltimateTrainer experience with additional training tools, customisation and ways to review your practice.</p></div>
       <div class="grid">
         <article class="card"><div class="icon">▣</div><h3>In-game overlay controls</h3><p>Adjust the training overlay to suit your setup, with more control over its layout, visibility and on-screen presentation.</p></article>
         <article class="card"><div class="icon">◎</div><h3>Expanded training library</h3><p>Access a broad selection of 55+ training scenarios across Exercises and Warmups, giving you more ways to build mechanics and consistency.</p></article>
         <article class="card"><div class="icon">↗</div><h3>Rotation & boost pathing</h3><p>Work on smarter movement, rotation choices and boost routes to build more efficient habits around the pitch.</p></article>
         <article class="card"><div class="icon">◉</div><h3>Shot recording & review</h3><p>Record training shots and revisit attempts to study execution, track progress and focus your next practice session.</p></article>
       </div>
-      <p class="feature-note">Premium capabilities are planned and may change during development. Additional features will be introduced as they are completed and confirmed.</p>
+      <p class="feature-note">Premium features and availability may vary by release. The desktop app will show which features and plans are currently available.</p>
     </div>
   </section>
 
   <section style="background:linear-gradient(180deg,#100e19,#0c0b13);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
     <div class="container">
-      <div class="section-head"><div class="label">Premium subscription</div><h2>Flexible plans. More value.</h2><p class="muted">Choose a recurring weekly or monthly subscription, or take advantage of the limited launch offers. Weekly and monthly subscriptions renew automatically until cancelled. Launch offers are purchased in the app only; this website does not process payments.</p></div>
+      <div class="section-head"><div class="label">Premium subscription</div><h2>Flexible plans. More value.</h2><p class="muted">Choose a weekly or monthly subscription, or take advantage of the limited two-month and yearly offers. Weekly and monthly subscriptions renew automatically until cancelled. All purchases are made inside the app; this website does not process payments.</p></div>
       <div class="pricing">
         <article class="plan" tabindex="0" role="button" data-plan="Weekly Premium"><h3>Weekly</h3><div class="price">$1.99</div><p>Every 7 days · Automatically renews</p><span class="status">In-app purchase</span><small class="feature-note">Chance to earn a free extra week</small></article>
         <article class="plan" style="border-color:#9850ff;background:linear-gradient(145deg,#211638,#11101b);" tabindex="0" role="button" data-plan="Monthly Premium"><h3>Monthly</h3><div class="price">$4.99</div><p>Every month · Save 37% vs. four weekly payments</p><span class="status">In-app purchase</span></article>
@@ -98,13 +100,13 @@
     <div class="container">
       <div class="section-head"><div class="label">Common questions</div><h2>Premium FAQ.</h2></div>
       <div class="faq"><h3>Where do I purchase Premium?</h3><p>Premium must be purchased inside the UltimateTrainer desktop application. This website does not accept payments, create subscriptions or collect payment details. Clicking a plan card here only displays this reminder.</p></div>
-      <div class="faq"><h3>How are payments processed?</h3><p>When in-app purchases are enabled, payment checkout is handled by Stripe. Payment details are submitted directly to Stripe during checkout; UltimateTrainer uses only the information needed to manage the purchase and Premium access. See the <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#c49aff;text-decoration:underline;">Stripe Privacy Policy</a> for details about Stripe's handling of payment information.</p></div>
-      <div class="faq"><h3>What are the subscription prices?</h3><p>The planned subscriptions are $1.99 every 7 days or $4.99 per month. A two-month launch offer is planned at $7.49 upfront, then $4.99/month recurring, and a limited $39.99 one-time yearly pass is planned for 12 months of access.</p></div>
-      <div class="faq"><h3>What features are included?</h3><p>Planned examples include in-game overlay adjustments, an expanded training library, rotation and boost pathing tools, and shot recording. The feature set is still being developed and may change; further capabilities will be announced as they are confirmed.</p></div>
-      <div class="faq"><h3>Will UltimateTrainer still have a standard version?</h3><p>Yes. Premium is planned as an optional upgrade, not a replacement for the standard UltimateTrainer experience.</p></div>
+      <div class="faq"><h3>How are payments processed?</h3><p>Payments are processed by Stripe during the in-app checkout. Payment details are submitted directly to Stripe; UltimateTrainer uses only the information needed to manage the purchase and Premium access. See the <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#c49aff;text-decoration:underline;">Stripe Privacy Policy</a> for details about Stripe's handling of payment information.</p></div>
+      <div class="faq"><h3>What are the subscription prices?</h3><p>The listed options are $1.99 every 7 days or $4.99 per month. The two-month offer is $7.49 upfront, then $4.99/month recurring. The limited yearly pass is $39.99 for 12 months of access with no automatic renewal.</p></div>
+      <div class="faq"><h3>What features are included?</h3><p>Premium feature examples include in-game overlay adjustments, an expanded training library, rotation and boost pathing tools, and shot recording. The app will identify which capabilities are available in each release.</p></div>
+      <div class="faq"><h3>Will UltimateTrainer still have a standard version?</h3><p>Yes. Premium is optional and does not replace the standard UltimateTrainer experience.</p></div>
       <div class="faq"><h3>How does cancellation work?</h3><p>Canceling stops the next automatic renewal. You keep Premium access through the end of the billing period you already paid for.</p></div>
-      <div class="faq"><h3>When will Premium launch?</h3><p>No launch date is being promised yet. This page will be updated when the feature set, prices and activation process are ready.</p></div>
-      <div class="contact"><h2>Questions about Premium?</h2><p>For questions or feedback about the planned subscription, contact the UltimateTrainer team. Please note that contacting us does not reserve a subscription or initiate a purchase.</p><a class="button" href="mailto:chronix.27.gg@gmail.com?subject=UltimateTrainer%20Premium%20Question">Contact Us ↗</a></div>
+      <div class="faq"><h3>Where can I see available Premium features?</h3><p>Open the Premium section inside UltimateTrainer to see the features and purchase options available in your installed version.</p></div>
+      <div class="contact"><h2>Questions about Premium?</h2><p>For questions or feedback about Premium, contact the UltimateTrainer team. Please note that contacting us does not reserve a subscription or initiate a purchase.</p><a class="button" href="mailto:chronix.27.gg@gmail.com?subject=UltimateTrainer%20Premium%20Question">Contact Us ↗</a></div>
     </div>
   </section>
 </main>

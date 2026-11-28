@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
+    body::before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;background:url("assets/ultimate_trainer_icon.png") no-repeat 82% 48% / min(68vw,720px) auto;opacity:.085;filter:brightness(1.35) saturate(1.25)}
+    body>header,body>main,body>footer{position:relative;z-index:1}
     body{background:#090810;color:#f5f2ff;font-family:Inter,sans-serif;line-height:1.8}
     a{color:#bd91ff;text-decoration:none}a:hover{color:#fff}
     .container{width:min(900px,90%);margin:auto}

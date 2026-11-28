@@ -19,6 +19,9 @@
       padding: 0;
     }
 
+    body::before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;background:url("assets/ultimate_trainer_icon.png") no-repeat 82% 48% / min(68vw,720px) auto;opacity:.085;filter:brightness(1.35) saturate(1.25)}
+    body>header,body>main,body>footer{position:relative;z-index:1}
+
     body {
       background: #090810;
       color: #f5f2ff;
@@ -214,8 +217,8 @@
 <header>
   <div class="container">
     <nav>
-      <a href="index.html" class="logo">
-        ULTIMATE<span>TRAINER</span>
+      <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:10px;">
+        <img src="assets/ultimate_trainer_icon.png" alt="" aria-hidden="true" style="width:42px;height:42px;object-fit:contain;">ULTIMATE<span>TRAINER</span>
       </a>
 
       <a href="index.html" class="back">

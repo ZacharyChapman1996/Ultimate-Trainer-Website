@@ -71,6 +71,22 @@
       pointer-events: none;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      inset: 0;
+      background: url("assets/ultimate_trainer_icon.png") no-repeat 82% 48% / min(68vw, 720px) auto;
+      opacity: .085;
+      filter: brightness(1.35) saturate(1.25);
+    }
+
+    body > header, body > main, body > footer {
+      position: relative;
+      z-index: 1;
+    }
+
     /* NAVIGATION */
 
     header {
@@ -478,6 +494,8 @@
     /* MOBILE */
 
     @media(max-width: 850px) {
+      body::before { background-position: 70% 45%; background-size: min(95vw, 520px) auto; opacity: .065; }
+
       .nav-links {
         display: none;
         position: absolute;
@@ -550,7 +568,6 @@
       <a href="#downloads">Downloads</a>
       <a href="#updates">Updates</a>
       <a href="#documentation">Documentation</a>
-      <a href="#news">News</a>
       <a href="contact.html">Contact</a>
       <a href="#downloads" class="nav-button">Get UltimateTrainer</a>
     </nav>
@@ -589,7 +606,7 @@
         <div class="section-label">Who we are</div>
         <h2>Built around better Rocket League training.</h2>
         <p class="section-description">
-          UltimateTrainer is focused on one goal: helping Rocket League players improve through purpose-built training tools, practical feedback and a platform that continues to evolve.
+          UltimateTrainer brings focused Rocket League practice into one desktop app, with tools designed to help players build mechanics, consistency and confidence.
         </p>
       </div>
     </div>
@@ -622,7 +639,7 @@
         <div class="section-label">Get started</div>
         <h2>Downloads.</h2>
         <p class="section-description">
-          Get the UltimateTrainer desktop application and stay up to date with new releases.
+          Download the official UltimateTrainer desktop application and get set up for your next training session.
         </p>
       </div>
 
@@ -631,7 +648,7 @@
           <h3>UltimateTrainer Downloads</h3>
           <p>Get the official UltimateTrainer desktop application and follow release announcements.</p>
         </div>
-        <a href="#updates" class="button-primary">Release information</a>
+        <a href="#apps" class="button-primary">Explore the app</a>
       </div>
     </div>
   </section>
@@ -680,44 +697,36 @@
         <div class="section-label">Knowledge base</div>
         <h2>Documentation & tutorials.</h2>
         <p class="section-description">
-          Installation instructions, setup guides, troubleshooting and training platform information.
+          Quick answers for installing UltimateTrainer, finding your way around the training tools and getting help if something goes wrong.
         </p>
       </div>
 
       <div class="info-grid">
         <article class="info-card">
-          <span class="tag">Guides</span>
+          <span class="tag">Installation</span>
           <h3>Getting started</h3>
-          <p>Step-by-step instructions for getting started with our software.</p>
+          <p>Download the official installer, follow the setup prompts and launch UltimateTrainer from your desktop or Start menu. Keep Rocket League and BakkesMod up to date for the best compatibility with supported training features.</p>
         </article>
 
         <article class="info-card">
-          <span class="tag">Support</span>
-          <h3>Troubleshooting</h3>
-          <p>Helpful information for resolving common issues.</p>
+          <span class="tag">Training guide</span>
+          <h3>Find your next practice session</h3>
+          <p>Use Exercises to focus on specific mechanics and Warmups to build consistency before you play. Start with a comfortable difficulty, repeat the drills and increase the challenge as your control improves.</p>
         </article>
-      </div>
-    </div>
-  </section>
 
-  <section id="news">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">What's happening</div>
-        <h2>News & announcements.</h2>
-        <p class="section-description">
-          Stay informed about upcoming projects, releases
-          and important announcements.
-        </p>
-      </div>
+        <article class="info-card">
+          <span class="tag">Troubleshooting</span>
+          <h3>Something not working?</h3>
+          <p>Restart UltimateTrainer and Rocket League, check that BakkesMod is running and make sure you're using the latest available versions. If the issue continues, send Support the steps to reproduce it and any relevant error details.</p>
+          <a href="contact.html" class="card-link">Get technical support ↗</a>
+        </article>
 
-      <div class="info-card">
-        <span class="tag">Announcements</span>
-        <h3>Welcome to UltimateTrainer.</h3>
-        <p>
-          This is the beginning of our official website.
-          New announcements and project information will be published here.
-        </p>
+        <article class="info-card">
+          <span class="tag">Help & support</span>
+          <h3>Need a hand?</h3>
+          <p>For installation help, feature questions or bug reports, contact the UltimateTrainer team. Include your app version and a short description of what happened so we can help faster.</p>
+          <a href="contact.html" class="card-link">Contact UltimateTrainer ↗</a>
+        </article>
       </div>
     </div>
   </section>
@@ -752,10 +761,9 @@
 
         <div class="footer-column">
           <h4>Explore</h4>
-          <a href="#apps">Applications</a>
+          <a href="#apps">UltimateTrainer</a>
           <a href="#downloads">Downloads</a>
           <a href="#updates">Updates</a>
-          <a href="#news">News</a>
           <a href="premium.html">Premium</a>
         </div>
 

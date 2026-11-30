@@ -561,10 +561,17 @@
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
 
-    .public-build-pill:hover {
+    .public-build-pill:hover:not(.is-disabled) {
       transform: translateY(-2px);
       border-color: rgba(200, 157, 255, .8);
       box-shadow: 0 12px 34px rgba(0, 0, 0, .32), 0 0 28px rgba(145, 71, 255, .2);
+    }
+
+    .public-build-pill.is-disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
     }
 
     .public-build-pill img {
@@ -992,7 +999,7 @@
         <a id="downloadButton" href="#" class="button-primary is-disabled" aria-disabled="true">Checking availability…</a>
       </div>
 
-      <a class="public-build-pill" href="https://github.com/ZacharyChapman1996/Ultimate-Trainerv1/releases/latest/download/UltimateTrainerMainSetup.exe" aria-label="Download the public UltimateTrainer build for Windows">
+      <a id="publicBuildButton" class="public-build-pill is-disabled" aria-disabled="true" aria-label="Public UltimateTrainer build download">
         <img src="assets/ultimate_trainer_icon.png" alt="" aria-hidden="true">
         <span class="public-build-copy">
           <strong>UltimateTrainer Public Build</strong>
@@ -1176,6 +1183,7 @@
   // website never directs visitors to the rolling updater-test build.
   (async function connectPublicDownload() {
     const button = document.getElementById("downloadButton");
+    const publicBuildButton = document.getElementById("publicBuildButton");
     const status = document.getElementById("downloadStatus");
     const version = document.getElementById("downloadVersion");
     const latestReleaseApi =
@@ -1205,6 +1213,10 @@
       button.classList.remove("is-disabled");
       button.removeAttribute("aria-disabled");
       button.textContent = "Download for Windows ↓";
+      publicBuildButton.href = installer.browser_download_url;
+      publicBuildButton.classList.remove("is-disabled");
+      publicBuildButton.removeAttribute("aria-disabled");
+      publicBuildButton.setAttribute("aria-label", "Download the public UltimateTrainer build for Windows");
       status.textContent = "Download the official Windows installer. The app can check for updates after installation.";
       version.textContent = "Latest stable release: " + (release.tag_name || release.name || "Available");
     } catch (error) {
@@ -1212,6 +1224,9 @@
       button.classList.add("is-disabled");
       button.setAttribute("aria-disabled", "true");
       button.textContent = "Public download coming soon";
+      publicBuildButton.removeAttribute("href");
+      publicBuildButton.classList.add("is-disabled");
+      publicBuildButton.setAttribute("aria-disabled", "true");
       status.textContent = error.message || "The public installer is not available right now.";
       version.textContent = "This page will automatically connect when the stable installer is published.";
     }

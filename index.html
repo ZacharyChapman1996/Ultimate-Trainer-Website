@@ -440,6 +440,19 @@
       transition: transform .35s ease;
     }
 
+    /* Mask the "Offline catalog" footer text in the Training Library image. */
+    .screenshot-card:nth-child(2) .screenshot-visual::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 19.7%;
+      bottom: 10.1%;
+      width: 9.2%;
+      height: 3.2%;
+      background: #001719;
+      pointer-events: none;
+    }
+
     .screenshot-card:hover .screenshot-visual img {
       transform: scale(1.025);
     }

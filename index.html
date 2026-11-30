@@ -139,6 +139,14 @@
       color: white;
     }
 
+    .button-primary.is-disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+      transform: none;
+    }
+
     .nav-button, .button-primary {
       background: linear-gradient(110deg, #792aff, #ae65ff);
       color: white !important;
@@ -645,10 +653,11 @@
 
       <div class="download-panel">
         <div>
-          <h3>UltimateTrainer Downloads</h3>
-          <p>Get the official UltimateTrainer desktop application and follow release announcements.</p>
+          <h3>UltimateTrainer for Windows</h3>
+          <p id="downloadStatus" role="status" aria-live="polite">Checking the latest official public release…</p>
+          <p id="downloadVersion" style="font-size:11px;">The installer is delivered through the official public release channel.</p>
         </div>
-        <a href="#apps" class="button-primary">Explore the app</a>
+        <a id="downloadButton" href="#" class="button-primary is-disabled" aria-disabled="true">Checking availability…</a>
       </div>
     </div>
   </section>
@@ -820,6 +829,52 @@
 
   document.getElementById("year").textContent =
     new Date().getFullYear();
+
+  // Resolve the latest stable installer directly from the public release repository.
+  // GitHub's /releases/latest endpoint intentionally excludes prereleases, so the
+  // website never directs visitors to the rolling updater-test build.
+  (async function connectPublicDownload() {
+    const button = document.getElementById("downloadButton");
+    const status = document.getElementById("downloadStatus");
+    const version = document.getElementById("downloadVersion");
+    const latestReleaseApi =
+      "https://api.github.com/repos/ZacharyChapman1996/Ultimate-Trainerv1/releases/latest";
+
+    try {
+      const response = await fetch(latestReleaseApi, {
+        headers: { "Accept": "application/vnd.github+json" },
+        cache: "no-store"
+      });
+      if (!response.ok) {
+        throw new Error(response.status === 404
+          ? "No stable public release has been published yet."
+          : "The release service is temporarily unavailable.");
+      }
+
+      const release = await response.json();
+      const installer = (release.assets || []).find(asset =>
+        asset.name === "UltimateTrainerMainSetup.exe"
+      );
+
+      if (!installer || !installer.browser_download_url) {
+        throw new Error("The latest stable release does not contain the Windows installer.");
+      }
+
+      button.href = installer.browser_download_url;
+      button.classList.remove("is-disabled");
+      button.removeAttribute("aria-disabled");
+      button.textContent = "Download for Windows ↓";
+      status.textContent = "Download the official Windows installer. The app can check for updates after installation.";
+      version.textContent = "Latest stable release: " + (release.tag_name || release.name || "Available");
+    } catch (error) {
+      button.removeAttribute("href");
+      button.classList.add("is-disabled");
+      button.setAttribute("aria-disabled", "true");
+      button.textContent = "Public download coming soon";
+      status.textContent = error.message || "The public installer is not available right now.";
+      version.textContent = "This page will automatically connect when the stable installer is published.";
+    }
+  })();
 </script>
 
 </body>

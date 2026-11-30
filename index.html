@@ -56,7 +56,7 @@
     }
 
     .container {
-      width: min(1160px, 90%);
+      width: min(1320px, 92%);
       margin: auto;
     }
 
@@ -194,8 +194,49 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 760px;
-      padding: 105px 0;
+      max-width: 590px;
+      padding: 80px 0;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(460px, 1.12fr);
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .hero-preview {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(179, 106, 255, .42);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(31,24,49,.96), rgba(14,13,23,.98));
+      box-shadow: 0 24px 75px rgba(0,0,0,.48), 0 0 55px rgba(145,71,255,.15);
+    }
+
+    .hero-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .hero-preview-label {
+      display: inline-flex;
+      margin: 13px 4px 2px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #f8f3ff;
+      background: rgba(145,71,255,.18);
+      border: 1px solid rgba(190,143,255,.38);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
     }
 
     .eyebrow {
@@ -356,8 +397,8 @@
     /* APP SCREENSHOT GALLERY */
     .screenshot-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
     }
 
     .screenshot-card {
@@ -650,6 +691,11 @@
       .app-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .hero-layout { grid-template-columns: 1fr; gap: 10px; }
+      .hero-content { padding: 75px 0 25px; }
+      .hero-preview { max-width: 760px; margin: 0 auto 55px; }
+      .screenshot-grid { grid-template-columns: 1fr; }
     }
 
     @media(max-width: 580px) {
@@ -661,9 +707,13 @@
         letter-spacing: -2.5px;
       }
 
-      .app-grid, .info-grid {
+      .app-grid, .info-grid, .screenshot-grid {
         grid-template-columns: 1fr;
       }
+
+      .hero-layout { gap: 0; }
+      .hero-content { padding: 65px 0 20px; }
+      .hero-preview { margin-bottom: 40px; }
 
       .download-panel {
         align-items: flex-start;
@@ -694,7 +744,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#">Home</a>
       <a href="#apps">UltimateTrainer</a>
-      <a href="#screenshots">Screenshots</a>
+      <a href="#screenshots">In the App</a>
       <a href="premium.html">Premium</a>
       <a href="#downloads">Downloads</a>
       <a href="#updates">Updates</a>
@@ -710,7 +760,7 @@
   <section class="hero">
     <div class="glow"></div>
 
-    <div class="container">
+    <div class="container hero-layout">
       <div class="hero-content">
         <div class="eyebrow">ROCKET LEAGUE IMPROVEMENT</div>
 
@@ -727,6 +777,10 @@
           <a href="#apps" class="button-primary">Explore UltimateTrainer ↗</a>
           <a href="#about" class="button-secondary">Discover UltimateTrainer</a>
         </div>
+      </div>
+      <div class="hero-preview">
+        <img src="Screenshot%202026-11-29%20233044.png" alt="UltimateTrainer main training menu showing the app training tools and dashboard">
+        <span class="hero-preview-label">Your training starts here</span>
       </div>
     </div>
   </section>
@@ -778,18 +832,10 @@
       <div class="screenshot-grid">
         <article class="screenshot-card">
           <div class="screenshot-visual">
-            <img src="Screenshot%202026-11-29%20233044.png" alt="UltimateTrainer training dashboard with customizable training cards" loading="lazy">
-            <span class="screenshot-pill">Training dashboard</span>
-          </div>
-          <div class="screenshot-caption"><span class="screenshot-index">01</span><span><strong>Build your training session</strong>Jump into focused drills, training packs and mechanic tools from one dashboard.</span></div>
-        </article>
-
-        <article class="screenshot-card">
-          <div class="screenshot-visual">
             <img src="Screenshot%202026-11-29%20232901.png" alt="BakkesMod control center with game speed, gravity, boost and quick settings" loading="lazy">
             <span class="screenshot-pill">BakkesMod controls</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">02</span><span><strong>Control your practice environment</strong>Adjust supported game settings and quick presets for private training.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">01</span><span><strong>Control your practice environment</strong>Adjust supported game settings and quick presets for private training.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -797,7 +843,7 @@
             <img src="Screenshot%202026-11-30%20031336.png" alt="UltimateTrainer training library with tutorial categories and training packs" loading="lazy">
             <span class="screenshot-pill">Training library</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">03</span><span><strong>Learn, then put it into practice</strong>Browse tutorials and matching training packs in the offline catalog.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">02</span><span><strong>Learn, then put it into practice</strong>Browse tutorials and matching training packs in the offline catalog.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -805,7 +851,7 @@
             <img src="Screenshot%202026-11-29%20233113.png" alt="Create a new training routine and choose a target Rocket League rank" loading="lazy">
             <span class="screenshot-pill">Routine builder</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">04</span><span><strong>Create a routine around your goals</strong>Build a structured practice routine and optionally set a target rank.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">03</span><span><strong>Create a routine around your goals</strong>Build a structured practice routine and optionally set a target rank.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -813,7 +859,7 @@
             <img src="Screenshot%202026-11-30%20031007.png" alt="Saved training routine with activities, estimated duration and progress statistics" loading="lazy">
             <span class="screenshot-pill">Saved routines</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">05</span><span><strong>Keep your practice organised</strong>Save routines, review their activities and track completed sessions.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">04</span><span><strong>Keep your practice organised</strong>Save routines, review their activities and track completed sessions.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -821,7 +867,7 @@
             <img src="Screenshot%202026-11-30%20031249.png" alt="Mechanic Troubleshooter setup with selectable Rocket League mechanics and difficulty settings" loading="lazy">
             <span class="screenshot-pill">Mechanic tools</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">06</span><span><strong>Target a specific mechanic</strong>Choose a supported mechanic and configure its available practice settings.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">05</span><span><strong>Target a specific mechanic</strong>Choose a supported mechanic and configure its available practice settings.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -829,7 +875,7 @@
             <img src="Screenshot%202026-11-30%20031305.png" alt="Progressive Tower and Progressive Island training map selection" loading="lazy">
             <span class="screenshot-pill">Progressive challenges</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">07</span><span><strong>Take on progressive challenges</strong>Launch structured map challenges designed to test control and consistency.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">06</span><span><strong>Take on progressive challenges</strong>Launch structured map challenges designed to test control and consistency.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -837,7 +883,7 @@
             <img src="Screenshot%202026-11-29%20233140.png" alt="UltimateTrainer Community page with routines, requests, publishing and submissions" loading="lazy">
             <span class="screenshot-pill">Community</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">08</span><span><strong>Community training features</strong>Explore community routine areas for sharing and discovering practice content.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">07</span><span><strong>Community training features</strong>Explore community routine areas for sharing and discovering practice content.</span></div>
         </article>
 
         <article class="screenshot-card">
@@ -845,7 +891,7 @@
             <img src="Screenshot%202026-11-29%20233004.png" alt="Ballchasing replay browser embedded in UltimateTrainer" loading="lazy">
             <span class="screenshot-pill">Replay analysis</span>
           </div>
-          <div class="screenshot-caption"><span class="screenshot-index">09</span><span><strong>Review your gameplay</strong>Access replay browsing through the integrated Ballchasing view.</span></div>
+          <div class="screenshot-caption"><span class="screenshot-index">08</span><span><strong>Review your gameplay</strong>Access replay browsing through the integrated Ballchasing view.</span></div>
         </article>
       </div>
     </div>

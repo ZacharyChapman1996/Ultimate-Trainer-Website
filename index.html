@@ -1273,7 +1273,7 @@
       publicBuildButton.removeAttribute("aria-disabled");
       publicBuildButton.setAttribute("aria-label", "Download the public UltimateTrainer build for Windows");
       status.textContent = "The official public Windows installer is ready. The app can check for updates after installation.";
-      const versionMatch = (release.body || "").match(/Version\\s+([0-9]+\\.[0-9]+\\.[0-9]+)/i);
+      const versionMatch = (release.body || "").match(/Version\s+([0-9]+\\.[0-9]+\\.[0-9]+)/i);
       version.textContent = "Latest public build: " + (versionMatch ? versionMatch[1] : "Available");
     } catch (error) {
       disableDownloads(error.message || "The public installer is not available right now.");

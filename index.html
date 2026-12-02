@@ -1214,35 +1214,54 @@
   document.getElementById("year").textContent =
     new Date().getFullYear();
 
-  // Resolve the latest stable installer directly from the public release repository.
-  // GitHub's /releases/latest endpoint intentionally excludes prereleases, so the
-  // website never directs visitors to the rolling updater-test build.
+  // Resolve the published public installer from the rolling V1 release.
+  // The release is a prerelease during the current public rollout, so do not use
+  // /releases/latest (which intentionally excludes prereleases). Require both
+  // installer and manifest assets to have been refreshed by this build before
+  // enabling either download button; this prevents serving the previous package.
   (async function connectPublicDownload() {
     const button = document.getElementById("downloadButton");
     const publicBuildButton = document.getElementById("publicBuildButton");
     const status = document.getElementById("downloadStatus");
     const version = document.getElementById("downloadVersion");
-    const latestReleaseApi =
-      "https://api.github.com/repos/ZacharyChapman1996/Ultimate-Trainerv1/releases/latest";
+    const releaseApi =
+      "https://api.github.com/repos/ZacharyChapman1996/Ultimate-Trainerv1/releases/tags/ultimate-trainer-updater-test";
+    const thisBuildStartedAt = Date.parse("2026-12-02T01:04:14Z");
+
+    function disableDownloads(message) {
+      button.removeAttribute("href");
+      button.classList.add("is-disabled");
+      button.setAttribute("aria-disabled", "true");
+      button.textContent = "Public download coming soon";
+      publicBuildButton.removeAttribute("href");
+      publicBuildButton.classList.add("is-disabled");
+      publicBuildButton.setAttribute("aria-disabled", "true");
+      status.textContent = message;
+      version.textContent = "The download buttons will activate automatically once the new public installer is published.";
+    }
 
     try {
-      const response = await fetch(latestReleaseApi, {
+      const response = await fetch(releaseApi, {
         headers: { "Accept": "application/vnd.github+json" },
         cache: "no-store"
       });
       if (!response.ok) {
-        throw new Error(response.status === 404
-          ? "No stable public release has been published yet."
-          : "The release service is temporarily unavailable.");
+        throw new Error("The new public installer is not published yet.");
       }
 
       const release = await response.json();
-      const installer = (release.assets || []).find(asset =>
-        asset.name === "UltimateTrainerMainSetup.exe"
-      );
+      if (release.tag_name !== "ultimate-trainer-updater-test" || release.draft) {
+        throw new Error("The official public release is not available yet.");
+      }
 
-      if (!installer || !installer.browser_download_url) {
-        throw new Error("The latest stable release does not contain the Windows installer.");
+      const assets = release.assets || [];
+      const installer = assets.find(asset => asset.name === "UltimateTrainerMainSetup.exe");
+      const manifest = assets.find(asset => asset.name === "update-manifest.json");
+      const installerFresh = installer && Date.parse(installer.updated_at) >= thisBuildStartedAt;
+      const manifestFresh = manifest && Date.parse(manifest.updated_at) >= thisBuildStartedAt;
+
+      if (!installer || !installer.browser_download_url || !installerFresh || !manifestFresh) {
+        throw new Error("The new public installer is still being prepared.");
       }
 
       button.href = installer.browser_download_url;
@@ -1253,18 +1272,11 @@
       publicBuildButton.classList.remove("is-disabled");
       publicBuildButton.removeAttribute("aria-disabled");
       publicBuildButton.setAttribute("aria-label", "Download the public UltimateTrainer build for Windows");
-      status.textContent = "Download the official Windows installer. The app can check for updates after installation.";
-      version.textContent = "Latest stable release: " + (release.tag_name || release.name || "Available");
+      status.textContent = "The official public Windows installer is ready. The app can check for updates after installation.";
+      const versionMatch = (release.body || "").match(/Version\\s+([0-9]+\\.[0-9]+\\.[0-9]+)/i);
+      version.textContent = "Latest public build: " + (versionMatch ? versionMatch[1] : "Available");
     } catch (error) {
-      button.removeAttribute("href");
-      button.classList.add("is-disabled");
-      button.setAttribute("aria-disabled", "true");
-      button.textContent = "Public download coming soon";
-      publicBuildButton.removeAttribute("href");
-      publicBuildButton.classList.add("is-disabled");
-      publicBuildButton.setAttribute("aria-disabled", "true");
-      status.textContent = error.message || "The public installer is not available right now.";
-      version.textContent = "This page will automatically connect when the stable installer is published.";
+      disableDownloads(error.message || "The public installer is not available right now.");
     }
   })();
 </script>

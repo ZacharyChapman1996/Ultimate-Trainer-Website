@@ -762,6 +762,24 @@
       "https://api.github.com/repos/ZacharyChapman1996/Ultimate-Trainerv1/releases/tags/ultimate-trainer-updater-test";
     const thisBuildStartedAt = Date.parse("2026-12-02T01:04:14Z");
 
+    const directUrl =
+      "https://github.com/ZacharyChapman1996/Ultimate-Trainerv1/releases/download/ultimate-trainer-updater-test/UltimateTrainerMainSetup.exe";
+
+    function enableDownloads(url) {
+      buttons.forEach(b => {
+        b.href = url;
+        b.classList.remove("is-disabled");
+        b.removeAttribute("aria-disabled");
+        if (!b.dataset.tracked) {
+          b.dataset.tracked = "1";
+          b.addEventListener("click", () => {
+            window.dataLayer.push({ event: "download_click", download_location: b.closest("section")?.id || "page" });
+          });
+        }
+      });
+      setLabel("Download for Windows");
+    }
+
     function setLabel(text) {
       buttons.forEach(b => { b.querySelector(".js-download-label").textContent = text; });
     }
@@ -782,6 +800,10 @@
         headers: { "Accept": "application/vnd.github+json" },
         cache: "no-store"
       });
+      if (response.status === 403 || response.status === 429 || response.status >= 500) {
+        // GitHub API rate limit or outage: fall back to the direct asset link.
+        throw Object.assign(new Error("GitHub API unavailable"), { fallback: true });
+      }
       if (!response.ok) {
         throw new Error("The new public installer is not published yet.");
       }
@@ -801,19 +823,18 @@
         throw new Error("The new public installer is still being prepared.");
       }
 
-      buttons.forEach(b => {
-        b.href = installer.browser_download_url;
-        b.classList.remove("is-disabled");
-        b.removeAttribute("aria-disabled");
-        b.addEventListener("click", () => {
-          window.dataLayer.push({ event: "download_click", download_location: b.closest("section")?.id || "page" });
-        });
-      });
-      setLabel("Download for Windows");
+      enableDownloads(installer.browser_download_url);
       const versionMatch = (release.body || "").match(/Version\s+([0-9]+\.[0-9]+\.[0-9]+)/i);
       status.textContent = "Official public Windows installer · auto-updates after install";
       version.textContent = "Latest public build: " + (versionMatch ? "v" + versionMatch[1] : "Available");
     } catch (error) {
+      // Network errors (TypeError) and rate limits should never block downloads.
+      if (error.fallback || error instanceof TypeError) {
+        enableDownloads(directUrl);
+        status.textContent = "Official public Windows installer · auto-updates after install";
+        version.textContent = "";
+        return;
+      }
       disableDownloads(error.message || "The public installer is not available right now.");
     }
   })();

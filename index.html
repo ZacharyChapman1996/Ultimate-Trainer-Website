@@ -15,10 +15,10 @@
   <link rel="icon" type="image/png" href="assets/ultimate_trainer_icon.png">
   <link rel="apple-touch-icon" href="assets/ultimate_trainer_icon.png">
   <title>UltimateTrainer | Free Rocket League Training App for BakkesMod</title>
-  <meta name="description" content="UltimateTrainer is a free Windows training app for Rocket League and BakkesMod. Build routines, drill mechanics, take on progressive challenges and review replays — all in one place.">
+  <meta name="description" content="UltimateTrainer is a free Windows training app for Rocket League and BakkesMod. Build routines, drill mechanics, take on progressive challenges and grab workshop maps — all in one place.">
   <meta property="og:title" content="UltimateTrainer — Built for the Next Rank">
-  <meta property="og:description" content="All-in-one Rocket League training app: routines, mechanic drills, progressive challenges and replay review.">
-  <meta property="og:image" content="https://ultimatetrainer.xyz/Screenshot%202026-11-29%20233044.png">
+  <meta property="og:description" content="All-in-one Rocket League training app: routines, mechanic drills, progressive challenges and workshop maps.">
+  <meta property="og:image" content="https://ultimatetrainer.xyz/assets/screens/og-dashboard.jpg">
   <meta property="og:url" content="https://ultimatetrainer.xyz/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -212,7 +212,7 @@
     @keyframes progress { to { width: 100%; } }
     .stage { position: relative; }
     .stage .window { transform: none; }
-    .stage img { width: 100%; aspect-ratio: 1258 / 815; object-fit: cover; object-position: top; transition: opacity .35s ease; }
+    .stage img { width: 100%; aspect-ratio: 1280 / 820; object-fit: cover; object-position: top; transition: opacity .35s ease; }
     .stage img.fade { opacity: 0; }
 
     /* Steps */
@@ -378,7 +378,7 @@
         <h1>Train smarter.<br><span class="grad-text">Hit your next rank.</span></h1>
 
         <p class="lead">
-          UltimateTrainer is the all-in-one Rocket League training app for BakkesMod. Build routines, drill the mechanics you're missing and review your replays — without juggling ten different tools.
+          UltimateTrainer is the all-in-one Rocket League training app for BakkesMod. Build routines, drill the mechanics you're missing and track your progress — without juggling ten different tools.
         </p>
 
         <div class="hero-actions">
@@ -398,10 +398,10 @@
 
       <div class="hero-shot" id="heroShot">
         <div class="chip chip-1"><div class="dot">🏆</div><div>Progressive Tower<small>Structured map challenges</small></div></div>
-        <div class="chip chip-2"><div class="dot">🎯</div><div>Mechanic Troubleshooter<small>Fix one thing at a time</small></div></div>
+        <div class="chip chip-2"><div class="dot">🎯</div><div>Trainer<small>Speedflips, fast aerials &amp; more</small></div></div>
         <div class="window">
           <div class="window-bar"><i></i><i></i><i></i><span>UltimateTrainer — Training</span></div>
-          <img src="Screenshot%202026-11-29%20233044.png" alt="UltimateTrainer training dashboard with Progressive Tower, Training Library, Mechanic Troubleshooter, Ball Control and more" width="1261" height="801">
+          <img src="assets/screens/dashboard.webp" alt="UltimateTrainer training dashboard with Progressive Tower, Training Library, Trainer, Ball Control, Defense and more" width="1280" height="820">
         </div>
       </div>
     </div>
@@ -414,7 +414,7 @@
         <div class="stat"><strong class="grad-text">9</strong><span>Training hubs in one app</span></div>
         <div class="stat"><strong class="grad-text">$0</strong><span>Core app — always free</span></div>
         <div class="stat"><strong class="grad-text">1-click</strong><span>BakkesMod controls</span></div>
-        <div class="stat"><strong class="grad-text">Built-in</strong><span>Ballchasing replay review</span></div>
+        <div class="stat"><strong class="grad-text">Built-in</strong><span>Progress tracking</span></div>
       </div>
     </div>
   </div>
@@ -436,8 +436,8 @@
         </article>
         <article class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-          <h3>Mechanic troubleshooter</h3>
-          <p>Pick the mechanic that's holding you back, tune the difficulty and drill it on a fresh feed until it clicks.</p>
+          <h3>Trainer</h3>
+          <p>Pick a trainer for speedflips, fast aerials, aerial control and more, set the difficulty and drill it until it clicks.</p>
         </article>
         <article class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V10l6-6 6 6v11M10 21v-5h4v5"/></svg></div>
@@ -456,8 +456,8 @@
         </article>
         <article class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-          <h3>Replays &amp; community</h3>
-          <p>Review your games with the integrated Ballchasing browser, and share or discover routines from the community.</p>
+          <h3>Workshop maps &amp; community</h3>
+          <p>Browse, download and manage workshop maps right inside the app, and share or discover routines from the community.</p>
         </article>
       </div>
     </div>
@@ -474,20 +474,19 @@
 
       <div class="gallery reveal" id="gallery">
         <div class="tabs" role="tablist" aria-label="App screenshots">
-          <button class="tab active" role="tab" aria-selected="true" data-src="Screenshot%202026-11-29%20233044.png" data-alt="UltimateTrainer main training dashboard"><strong>Training dashboard</strong><span>Every training hub, one click away.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-29%20233113.png" data-alt="Create a new training routine and choose a target rank"><strong>Routine builder</strong><span>Build a routine and set a target rank.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-30%20031007.png" data-alt="Saved training routine with activities, duration and progress"><strong>Saved routines</strong><span>Review activities and track completed sessions.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-30%20031249.png" data-alt="Mechanic Troubleshooter with mechanics and difficulty settings"><strong>Mechanic troubleshooter</strong><span>Target a single mechanic and dial in difficulty.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-30%20031305.png" data-alt="Progressive Tower and Progressive Island map selection"><strong>Progressive challenges</strong><span>Structured maps that test control and consistency.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-30%20031336.png" data-alt="Training library with tutorial categories and training packs"><strong>Training library</strong><span>Tutorials paired with matching training packs.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-29%20232901.png" data-alt="BakkesMod control center with game speed, gravity and boost"><strong>BakkesMod controls</strong><span>Game speed, gravity, boost and presets.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-29%20233140.png" data-alt="Community page with routines, requests and submissions"><strong>Community</strong><span>Share and discover practice routines.</span><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false" data-src="Screenshot%202026-11-29%20233004.png" data-alt="Ballchasing replay browser embedded in UltimateTrainer"><strong>Replay analysis</strong><span>Integrated Ballchasing replay browser.</span><i class="bar"></i></button>
+          <button class="tab active" role="tab" aria-selected="true" data-src="assets/screens/dashboard.webp" data-alt="UltimateTrainer training dashboard"><strong>Training dashboard</strong><span>Every training hub, one click away.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/routine_details.webp" data-alt="Saved training routine with ordered activities, total time and run stats"><strong>Training routines</strong><span>Chain packs and freeplay into one timed session.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/routine_editor.webp" data-alt="New routine builder with optional target rank"><strong>Routine builder</strong><span>Name a routine and pick a target rank.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/troubleshooter.webp" data-alt="Trainer page with practice setup and difficulty settings"><strong>Trainer</strong><span>Speedflips, fast aerials, aerial control and more.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/shooting_accuracy.webp" data-alt="Shooting and accuracy drills with a timed routine"><strong>Skill drills</strong><span>Ranked packs for shooting, ball control and defense.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/training_library.webp" data-alt="Training library with tutorials and matching training pack codes"><strong>Training library</strong><span>Watch the tutorial, then load the matching pack.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/bakkesmod_control.webp" data-alt="BakkesMod control center with game speed, gravity, boost and quick settings"><strong>BakkesMod controls</strong><span>Game speed, gravity, boost and quick presets.</span><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/screens/trainer_progress.webp" data-alt="Trainer progress overview with streaks and progress by category"><strong>Progress tracking</strong><span>Streaks, totals and progress by category.</span><i class="bar"></i></button>
         </div>
         <div class="stage">
           <div class="window">
             <div class="window-bar"><i></i><i></i><i></i><span id="stageTitle">Training dashboard</span></div>
-            <img id="stageImg" src="Screenshot%202026-11-29%20233044.png" alt="UltimateTrainer main training dashboard" width="1258" height="815">
+            <img id="stageImg" src="assets/screens/dashboard.webp" alt="UltimateTrainer training dashboard" width="1280" height="820">
           </div>
           <p class="stage-caption" id="stageCaption">Every training hub, one click away.</p>
         </div>

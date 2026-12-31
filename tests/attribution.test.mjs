@@ -44,6 +44,15 @@ test("records page view and sanitized UTM acquisition touch", () => {
   assert.equal(JSON.stringify(touch).includes("utm_source="), false);
 });
 
+test("captures a short referral code without retaining the full URL", () => {
+  const page = createPage({ search: "?ref=coach42" });
+  const touch = page.window.dataLayer.find(item => item.event === "ut_acquisition_touch");
+  assert.ok(touch);
+  assert.equal(touch.touch_source, "referral_code");
+  assert.equal(touch.touch_medium, "referral");
+  assert.equal(touch.touch_referral_code, "coach42");
+});
+
 test("retains first touch and updates most recent touch without storing query strings", () => {
   const first = createPage({ search: "?utm_source=reddit&utm_medium=community&utm_campaign=first" });
   const saved = JSON.parse(first.storage.get("ut_website_attribution_v1"));

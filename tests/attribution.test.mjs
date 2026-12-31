@@ -60,6 +60,34 @@ test("does not break when local storage is unavailable", () => {
   assert.equal(page.window.dataLayer[0].event, "ut_page_view");
 });
 
+test("records plan-information interest without claiming a purchase", () => {
+  const page = createPage({ pathname: "/premium.html" });
+  const target = {
+    matches(selector) { return selector === "[data-plan]"; },
+    getAttribute(name) { return name === "data-plan" ? "Monthly Pro Tier" : null; },
+    closest() { return this; }
+  };
+  page.listeners.get("click")({ target });
+  const event = page.window.dataLayer.find(item => item.event === "ut_pro_plan_interest");
+  assert.ok(event);
+  assert.equal(event.plan_key, "monthly");
+  assert.equal(event.action_type, "plan_information_opened");
+});
+
+test("records only a contact category, not an email address or message", () => {
+  const page = createPage({ pathname: "/contact.html" });
+  const target = {
+    matches() { return false; },
+    getAttribute(name) { return name === "href" ? "mailto:private@example.com?subject=UltimateTrainer%20Technical%20Support" : null; },
+    closest() { return this; }
+  };
+  page.listeners.get("click")({ target });
+  const event = page.window.dataLayer.find(item => item.event === "ut_contact_intent");
+  assert.ok(event);
+  assert.equal(event.contact_type, "support");
+  assert.equal(JSON.stringify(event).includes("private@example.com"), false);
+});
+
 test("exposes only the approved explicit tracking helper", () => {
   const page = createPage();
   page.window.UTWebsiteAnalytics.track("ut_download_ready", { release_version: "available" });

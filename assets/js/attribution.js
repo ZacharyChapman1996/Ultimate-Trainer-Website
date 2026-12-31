@@ -60,13 +60,15 @@
     term: clean(params.get("utm_term"), 100)
   };
   const referrerDomain = safeHost(document.referrer);
-  const hasCampaign = Object.values(utm).some(Boolean);
+  const referralCode = clean(params.get("ref") || params.get("referral") || params.get("ref_code"), 80);
+  const hasCampaign = Object.values(utm).some(Boolean) || Boolean(referralCode);
   const touch = {
-    source: utm.source || (referrerDomain ? referrerDomain : "direct"),
-    medium: utm.medium || (referrerDomain ? "referral" : "none"),
+    source: utm.source || (referrerDomain ? referrerDomain : (referralCode ? "referral_code" : "direct")),
+    medium: utm.medium || (referrerDomain || referralCode ? "referral" : "none"),
     campaign: utm.campaign,
     content: utm.content,
     term: utm.term,
+    referral_code: referralCode,
     referrer_domain: referrerDomain,
     landing_page: clean(window.location.pathname, 120) || "/",
     touched_at: Date.now()
@@ -93,7 +95,9 @@
       attribution_first_campaign: clean(attribution.first.campaign, 100),
       attribution_last_source: clean(attribution.last.source, 80),
       attribution_last_medium: clean(attribution.last.medium, 80),
-      attribution_last_campaign: clean(attribution.last.campaign, 100)
+      attribution_last_campaign: clean(attribution.last.campaign, 100),
+      attribution_first_referral_code: clean(attribution.first.referral_code, 80),
+      attribution_last_referral_code: clean(attribution.last.referral_code, 80)
     }, extra || {}));
   }
 
@@ -109,6 +113,7 @@
       touch_campaign: touch.campaign,
       touch_content: touch.content,
       touch_term: touch.term,
+      touch_referral_code: touch.referral_code,
       referrer_domain: touch.referrer_domain
     });
   }

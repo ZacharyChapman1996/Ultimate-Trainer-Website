@@ -1,0 +1,32 @@
+name: Website validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, website-acquisition-attribution]
+
+permissions:
+  contents: read
+
+jobs:
+  website-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run website attribution tests
+        run: node --test tests/*.test.mjs
+      - name: Verify shared tracker is loaded by all public pages
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            for (const file of ["index.html", "premium.html", "contact.html", "privacy.html"]) {
+              const html = readFileSync(file, "utf8");
+              if (!html.includes("assets/js/attribution.js")) throw new Error(file + " is missing attribution.js");
+            }
+          '

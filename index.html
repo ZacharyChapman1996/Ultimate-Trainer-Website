@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MNF9F2WN"></script>
+  <script defer src="assets/js/attribution.js"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -837,6 +838,9 @@
         }
       });
       setLabel("Download for Windows");
+      if (window.UTWebsiteAnalytics) {
+        window.UTWebsiteAnalytics.track("ut_download_ready", { release_version: "available" });
+      }
     }
 
     function setLabel(text) {

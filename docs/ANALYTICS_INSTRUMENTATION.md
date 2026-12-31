@@ -16,6 +16,7 @@ The shared `assets/js/attribution.js` script is loaded by the Home, Pro Tier, Co
 ## Attribution fields
 
 - `touch_source`, `touch_medium`, `touch_campaign`, `touch_content`, `touch_term`
+- `touch_referral_code` (from the allowlisted `ref`, `referral` or `ref_code` query parameter)
 - `referrer_domain` (hostname only)
 - `attribution_first_source/medium/campaign`
 - `attribution_last_source/medium/campaign`

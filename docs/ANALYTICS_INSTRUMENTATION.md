@@ -18,8 +18,8 @@ The shared `assets/js/attribution.js` script is loaded by the Home, Pro Tier, Co
 - `touch_source`, `touch_medium`, `touch_campaign`, `touch_content`, `touch_term`
 - `touch_referral_code` (from the allowlisted `ref`, `referral` or `ref_code` query parameter)
 - `referrer_domain` (hostname only)
-- `attribution_first_source/medium/campaign`
-- `attribution_last_source/medium/campaign`
+- `attribution_first_source/medium/campaign/referral_code`
+- `attribution_last_source/medium/campaign/referral_code`
 - `page_name` and `page_path` (path only)
 
 First-touch and most-recent-touch campaign labels are stored in local storage for at most 90 days. No visitor ID, fingerprint, advertising click ID, full URL, email address, message body, payment data, username or hardware identifier is generated or sent by this script. Campaign values are length-limited and restricted to a conservative character set. Do not put personal information in UTM parameters.

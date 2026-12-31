@@ -18,7 +18,7 @@
 
   function clean(value, maxLength) {
     if (typeof value !== "string") return "";
-    const result = value.trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, maxLength || 100);
+    const result = value.trim().replace(/[^A-Za-z0-9._ -]/g, "").replace(/\s+/g, " ").slice(0, maxLength || 100);
     // Reject values that look like email addresses or URLs rather than campaign labels.
     if (/@|https?:\/\//i.test(result)) return "";
     return result;
